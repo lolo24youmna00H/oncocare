@@ -1,0 +1,435 @@
+/* Login Page Styles - Based on User Request */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    direction: rtl;
+    /* RTL as requested */
+}
+
+.login-container {
+    width: 100%;
+    max-width: 1100px;
+}
+
+/* Alert Styles */
+.flash-messages {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    max-width: 1100px;
+    z-index: 1000;
+}
+
+.alert {
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border: 1px solid currentColor;
+    text-align: center;
+}
+
+.alert-error {
+    background-color: #ffdddd;
+    color: #a00;
+}
+
+.alert-success {
+    background-color: #ddffdd;
+    color: #0a0;
+}
+
+
+.login-form {
+    display: flex;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Image Section */
+.form-image {
+    flex: 1;
+    position: relative;
+    background: #4a6ee0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.form-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+}
+
+.image-text {
+    position: absolute;
+    bottom: 40px;
+    right: 30px;
+    color: white;
+    text-align: right;
+    z-index: 2;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.image-text h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.image-text p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+/* Form Content Section */
+.form-content {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-header {
+    text-align: right;
+    margin-bottom: 30px;
+}
+
+.form-header h1 {
+    color: #333;
+    font-size: 32px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: flex-start;
+    /* Since RTL, start is right */
+}
+
+.form-header h1 i {
+    color: #4a6ee0;
+}
+
+.form-header p {
+    color: #666;
+    font-size: 16px;
+}
+
+/* Inputs */
+.input-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #444;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    padding-left: 15px;
+    /* Adjusted for RTL usually, but let's see */
+    padding-right: 45px;
+    /* Since icon is absolute positioned likely on right for RTL */
+}
+
+/* Fix for icons in RTL */
+/* The provided CSS had: padding-left: 45px; and icon at left: 15px. 
+   In RTL, this visually means the icon is on the left (far end for RTL reader?)
+   Usually in RTL, icons are on the Right.
+   However, "direction: rtl" flips layout. 
+   pos: absolute; left: 15px; -> This stays on the left unless rewritten 'right: 15px'.
+   But left: 15px in RTL context is still the "Left" side of the container. 
+   For RTL text, we want padding-right to be the space for the icon if the icon is on the right.
+   But if the icon is on the Left, we need padding-left.
+   The original CSS had padding-left: 45px and icon left: 15px.
+   So the icon is on the left.
+   In RTL, text starts from right. So the icon is at the END of the line? 
+   Or did the user want strictly a Right-To-Left layout where icons are on the RIGHT?
+   Usually RTL forms have icons on the Right.
+   But I will stick to the users CSS Code exactly as possible to avoid "mistakes".
+   Wait, the user's CSS says "direction: rtl" on body.
+   So everything is RTL.
+   The user's CSS has `.input-group i { left: 15px; }` and `input { padding-left: 45px; }`.
+   This puts the icon on the LEFT. 
+   In an RTL input, text starts on the RIGHT.
+   So as I type, text moves leftwards.
+   The icon is on the LEFT (end of the input). This is fine.
+*/
+
+.input-group input:focus {
+    outline: none;
+    border-color: #4a6ee0;
+    box-shadow: 0 0 0 3px rgba(74, 110, 224, 0.1);
+}
+
+.input-group i {
+    position: absolute;
+    left: 15px;
+    top: 42px;
+    color: #888;
+    font-size: 18px;
+}
+
+.show-password {
+    position: absolute;
+    left: 15px;
+    top: 42px;
+    cursor: pointer;
+    color: #888;
+    font-size: 18px;
+}
+
+.input-group:has(.show-password) i {
+    left: 40px;
+}
+
+/* Remember & Forgot */
+.remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #555;
+    font-size: 14px;
+}
+
+.remember-me input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.forgot-password {
+    color: #4a6ee0;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.forgot-password:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+/* Login Button */
+.login-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(to right, #4a6ee0, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 15px rgba(118, 75, 162, 0.3);
+}
+
+/* Divider */
+.divider {
+    text-align: center;
+    margin: 25px 0;
+    position: relative;
+}
+
+.divider span {
+    background: white;
+    padding: 0 15px;
+    color: #888;
+    font-size: 14px;
+}
+
+.divider:before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: #eee;
+    z-index: -1;
+}
+
+/* Social Login */
+.social-login {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.social-btn {
+    padding: 14px;
+    border: 2px solid #ddd;
+    background: white;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.social-btn.google:hover {
+    border-color: #DB4437;
+    background: rgba(219, 68, 55, 0.05);
+}
+
+.social-btn.facebook:hover {
+    border-color: #4267B2;
+    background: rgba(66, 103, 178, 0.05);
+}
+
+/* Register Link */
+.register-link {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.register-link p {
+    color: #666;
+    font-size: 15px;
+}
+
+.register-link a {
+    color: #4a6ee0;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.register-link a:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+/* Language Selector */
+.language-selector {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.language-selector select {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    color: #333;
+    font-size: 14px;
+    cursor: pointer;
+    width: 150px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    color: white;
+    font-size: 14px;
+}
+
+.footer a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    opacity: 0.9;
+}
+
+.footer a:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .login-form {
+        flex-direction: column;
+    }
+
+    .form-image {
+        height: 200px;
+    }
+
+    .form-content {
+        padding: 30px 25px;
+    }
+
+    .image-text {
+        bottom: 20px;
+        right: 20px;
+    }
+
+    .image-text h2 {
+        font-size: 24px;
+    }
+
+    .form-header h1 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .remember-forgot {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .social-btn {
+        font-size: 14px;
+    }
+
+    .form-header h1 {
+        font-size: 24px;
+    }
+}

@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h3>Analysis & Dashboard</h3>
+        <p class="text-muted">Real-time statistics of patient records.</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="stat-number">{{ total_patients }}</div>
+            <div class="stat-label">Total Patients</div>
+        </div>
+    </div>
+    <!-- Add more stats if needed -->
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Patients by Cancer Type</div>
+            <div class="card-body">
+                <canvas id="cancerTypeChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Distribution by Stage</div>
+            <div class="card-body">
+                <canvas id="stageChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">Age Statistics</div>
+            <div class="card-body">
+                <canvas id="ageChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script id="cancer-data" type="application/json">
+    {{ cancer_type_counts | tojson }}
+</script>
+<script id="stage-data" type="application/json">
+    {{ stage_counts | tojson }}
+</script>
+<script id="age-data" type="application/json">
+    {{ age_data | tojson }}
+</script>
+
+<script>
+    // Data from Flask
+    const cancerData = JSON.parse(document.getElementById('cancer-data').textContent);
+    const stageData = JSON.parse(document.getElementById('stage-data').textContent);
+    const ageData = JSON.parse(document.getElementById('age-data').textContent);
+
+    // Cancer Type Chart (Pie)
+    const ctx1 = document.getElementById('cancerTypeChart').getContext('2d');
+    new Chart(ctx1, {
+        type: 'pie',
+        data: {
+            labels: Object.keys(cancerData),
+            datasets: [{
+                data: Object.values(cancerData),
+                backgroundColor: [
+                    "#4FC3F7", "#ec407a", "#7E57C2", "#FFCA28", "#66BB6A", "#FFA726"
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { position: 'bottom' } }
+        }
+    });
+
+    // Stage Chart (Bar)
+    const ctx2 = document.getElementById('stageChart').getContext('2d');
+    new Chart(ctx2, {
+        type: 'bar',
+        data: {
+            labels: Object.keys(stageData),
+            datasets: [{
+                label: 'Number of Patients',
+                data: Object.values(stageData),
+                backgroundColor: '#0288D1'
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true, ticks: { stepSize: 1 } }
+            }
+        }
+    });
+
+    // Age Chart
+    function getAgeGroups(ages) {
+        const groups = { '0-18': 0, '19-35': 0, '36-50': 0, '51-65': 0, '65+': 0 };
+        ages.forEach(age => {
+            if (age <= 18) groups['0-18']++;
+            else if (age <= 35) groups['19-35']++;
+            else if (age <= 50) groups['36-50']++;
+            else if (age <= 65) groups['51-65']++;
+            else groups['65+']++;
+        });
+        return groups;
+    }
+
+    const ageGroups = getAgeGroups(ageData);
+
+    const ctx3 = document.getElementById('ageChart').getContext('2d');
+    new Chart(ctx3, {
+        type: 'bar',
+        data: {
+            labels: Object.keys(ageGroups),
+            datasets: [{
+                label: 'Age Distribution',
+                data: Object.values(ageGroups),
+                backgroundColor: '#F8BBD0'
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true, ticks: { stepSize: 1 } }
+            }
+        }
+    });
+</script>
+{% endblock %}

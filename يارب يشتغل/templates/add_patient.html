@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3><i class="fas fa-user-plus me-2 text-primary"></i>Enter Patient Data</h3>
+            <a href="{{ url_for('view_patients') }}" class="btn btn-outline-secondary btn-sm">
+                <i class="fas fa-times me-1"></i> Cancel
+            </a>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <form method="POST">
+                    <!-- Essential Information (Always Visible) -->
+                    <div class="mb-5">
+                        <label class="form-label fw-bold h5 mb-3">Principal Information</label>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label text-muted">Full Name <span
+                                        class="text-danger">*</span></label>
+                                <input type="text" name="full_name" class="form-control form-control-lg"
+                                    placeholder="e.g. Ethan Foster" required autofocus>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clinical Details (Collapsible) -->
+                    <div class="accordion" id="advancedDetails">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed px-0 bg-transparent text-primary fw-bold"
+                                    type="button" data-bs-toggle="collapse" data-bs-target="#collapseClinical">
+                                    <i class="fas fa-stethoscope me-2"></i> Additional Clinical Details (Optional)
+                                </button>
+                            </h2>
+                            <div id="collapseClinical" class="accordion-collapse collapse"
+                                data-bs-parent="#advancedDetails">
+                                <div class="accordion-body px-0 pt-4">
+                                    <div class="row g-3">
+                                        <div class="col-md-4">
+                                            <label class="form-label text-muted small">Age</label>
+                                            <input type="number" name="age" class="form-control" placeholder="40">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label text-muted small">Gender</label>
+                                            <select name="gender" class="form-select">
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                                <option value="Other" selected>Other / Not specified</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label text-muted small">Diagnosis Date</label>
+                                            <input type="date" name="diagnosis_date" class="form-control">
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label text-muted small">Tumor Type</label>
+                                            <select name="tumor_type" class="form-select">
+                                                <option value="Benign" selected>Benign</option>
+                                                <option value="Malignant">Malignant</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label text-muted small">Biopsy Result</label>
+                                            <select name="biopsy_result" class="form-select">
+                                                <option value="Negative" selected>Negative</option>
+                                                <option value="Positive">Positive</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label text-muted small">Cancer Type</label>
+                                            <select name="cancer_type" id="cancerTypeSelect" class="form-select"
+                                                onchange="toggleOtherCancerType()">
+                                                <option value="General" selected>General</option>
+                                                <option value="Breast Cancer">Breast Cancer</option>
+                                                <option value="Lung Cancer">Lung Cancer</option>
+                                                <option value="Prostate Cancer">Prostate Cancer</option>
+                                                <option value="Colorectal Cancer">Colorectal Cancer</option>
+                                                <option value="Leukemia">Leukemia</option>
+                                                <option value="Lymphoma">Lymphoma</option>
+                                                <option value="Melanoma">Melanoma</option>
+                                                <option value="Other">Other...</option>
+
+                                            </select>
+                                            <input type="text" name="other_cancer_type" id="otherCancerTypeInput"
+                                                class="form-control mt-2" placeholder="Specify..."
+                                                style="display: none;">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label text-muted small">Stage</label>
+                                            <select name="stage" class="form-select">
+                                                <option value="0">Stage 0</option>
+                                                <option value="I" selected>Stage I</option>
+                                                <option value="II">Stage II</option>
+                                                <option value="III">Stage III</option>
+                                                <option value="IV">Stage IV</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label class="form-label text-muted small">Treatment Plan</label>
+                                            <textarea name="treatment_plan" class="form-control" rows="3"
+                                                placeholder="Additional notes..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-3 border-top d-flex gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg px-5">
+                            <i class="fas fa-check-circle me-1"></i> Save Patient
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleOtherCancerType() {
+        var select = document.getElementById('cancerTypeSelect');
+        var input = document.getElementById('otherCancerTypeInput');
+        if (select.value === 'Other') {
+            input.style.display = 'block';
+        } else {
+            input.style.display = 'none';
+        }
+    }
+</script>
+
+<style>
+    .accordion-button:not(.collapsed) {
+        box-shadow: none;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1);
+    }
+</style>
+{% endblock %}

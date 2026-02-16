@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3>Edit Patient Data</h3>
+            <a href="{{ url_for('view_patients') }}" class="btn btn-secondary btn-sm">Cancel</a>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-warning bg-opacity-10 text-warning-emphasis">
+                Edit Patient Form: {{ patient.full_name }}
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Anon ID</label>
+                            <input type="text" name="anon_id" class="form-control" readonly
+                                value="{{ patient.anon_id }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" name="full_name" class="form-control" required
+                                value="{{ patient.full_name }}">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Age</label>
+                            <input type="number" name="age" class="form-control" required value="{{ patient.age }}">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Gender</label>
+                            <select name="gender" class="form-select" required>
+                                <option value="Male" {% if patient.gender=='Male' %}selected{% endif %}>Male</option>
+                                <option value="Female" {% if patient.gender=='Female' %}selected{% endif %}>Female
+                                </option>
+                                <option value="Other" {% if patient.gender=='Other' %}selected{% endif %}>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Tumor Type <span class="text-danger">*</span></label>
+                            <select name="tumor_type" class="form-select" required>
+                                <option value="Benign" {% if patient.tumor_type=='Benign' %}selected{% endif %}>Benign
+                                </option>
+                                <option value="Malignant" {% if patient.tumor_type=='Malignant' %}selected{% endif %}>
+                                    Malignant</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-5 mb-3">
+                            <label class="form-label">Biopsy Result <span class="text-danger">*</span></label>
+                            <select name="biopsy_result" class="form-select" required>
+                                <option value="Positive" {% if patient.biopsy_result=='Positive' %}selected{% endif %}>
+                                    Positive</option>
+                                <option value="Negative" {% if patient.biopsy_result=='Negative' %}selected{% endif %}>
+                                    Negative</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Cancer Type</label>
+                            <select name="cancer_type" id="cancerTypeSelect" class="form-select" required
+                                onchange="toggleOtherCancerType()">
+                                {% set types = ["General", "Breast Cancer", "Lung Cancer", "Prostate Cancer",
+                                "Colorectal Cancer", "Leukemia", "Lymphoma", "Melanoma", "Other"] %}
+                                {% for type in types %}
+                                <option value="{{ type }}" {% if (patient.cancer_type==type) or (type=='Other' and
+                                    patient.cancer_type not in types) %}selected{% endif %}>{{ type }}</option>
+                                {% endfor %}
+                            </select>
+                            <input type="text" name="other_cancer_type" id="otherCancerTypeInput"
+                                class="form-control mt-2" placeholder="Specify..."
+                                value="{{ patient.cancer_type if patient.cancer_type not in ['General', 'Breast Cancer', 'Lung Cancer', 'Prostate Cancer', 'Colorectal Cancer', 'Leukemia', 'Lymphoma', 'Melanoma'] else '' }}"
+                                style="display: {{ 'block' if patient.cancer_type not in ['General', 'Breast Cancer', 'Lung Cancer', 'Prostate Cancer', 'Colorectal Cancer', 'Leukemia', 'Lymphoma', 'Melanoma'] else 'none' }};">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Stage</label>
+                            <select name="stage" class="form-select" required>
+                                {% for s_val, s_label in [("Unknown", "Unknown/Not Specified"), ("0", "Stage 0"), ("I",
+                                "Stage I"), ("II", "Stage II"), ("III", "Stage III"), ("IV", "Stage IV")] %}
+                                <option value="{{ s_val }}" {% if patient.stage==s_val %}selected{% endif %}>{{ s_label
+                                    }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Diagnosis Date</label>
+                        <input type="date" name="diagnosis_date" class="form-control" required
+                            value="{{ patient.diagnosis_date }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Treatment Plan</label>
+                        <textarea name="treatment_plan" class="form-control"
+                            rows="4">{{ patient.treatment_plan }}</textarea>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning">Update Patient Record</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function toggleOtherCancerType() {
+        var select = document.getElementById('cancerTypeSelect');
+        var input = document.getElementById('otherCancerTypeInput');
+        if (select.value === 'Other') {
+            input.style.display = 'block';
+            input.required = true;
+        } else {
+            input.style.display = 'none';
+            input.required = false;
+        }
+    }
+    // Run once on load to ensure correct state
+    window.onload = toggleOtherCancerType;
+</script>
+{% endblock %}
